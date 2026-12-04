@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>SignTools</Name>
-  <Repository>signtools/signtools</Repository>
+  <Repository>signtools/signtools:latest</Repository>
   <Registry>https://hub.docker.com/r/signtools/signtools</Registry>
   <Network>bridge</Network>
   <MyIP/>
@@ -9,60 +9,23 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/SignTools/SignTools</Support>
   <Project>https://github.com/SignTools/SignTools</Project>
-  <Overview>A self-hosted, cross-platform service to sign and install iOS apps, all without a computer.&#xD;
+  <ReadMe>https://github.com/jakemoura/ios-signer-unraid#readme</ReadMe>
+  <Overview>A free, self-hosted platform to sign and install iOS apps over-the-air (OTA) without a computer.&#xD;
 &#xD;
-You must have a reverse proxy to access the webUI. Configuration of the yml can be found on the github. </Overview>
-  <Category>Tools:</Category>
+Requires a reverse proxy with HTTPS (e.g. SWAG with VoidAuth or Authelia), a builder (GitHub Actions via SignTools-CI, Semaphore CI, or a self-hosted Mac), and a paid Apple Developer account (SignTools v3+). See the ReadMe for full Unraid setup instructions.</Overview>
+  <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/jakemoura/unraid-templates/main/ios-signer-service/ios-signer-service.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/SignTools/SignTools/master/img/logo.png</Icon>
-  <ExtraParams/>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <DateInstalled>1635549354</DateInstalled>
+  <DateInstalled>1796356800</DateInstalled>
   <DonateText/>
   <DonateLink/>
-  <Description>A self-hosted, cross-platform service to sign and install iOS apps, all without a computer.&#xD;
-&#xD;
-You must have a reverse proxy to access the webUI. Configuration of the yml can be found on the github. </Description>
-  <Networking>
-    <Mode>proxy</Mode>
-    <Publish>
-      <Port>
-        <HostPort>8080</HostPort>
-        <ContainerPort>8080</ContainerPort>
-        <Protocol>tcp</Protocol>
-      </Port>
-    </Publish>
-  </Networking>
-  <Data>
-    <Volume>
-      <HostDir>/mnt/user/appdata/ios/config/signer-cfg.yml</HostDir>
-      <ContainerDir>/signer-cfg.yml</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir>/mnt/user/appdata/ios/</HostDir>
-      <ContainerDir>/data</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir>/mnt/user/appdata/ios/profiles/</HostDir>
-      <ContainerDir>/data/profiles/</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-  </Data>
-  <Environment>
-    <Variable>
-      <Value>2</Value>
-      <Name>-log-level</Name>
-      <Mode/>
-    </Variable>
-  </Environment>
-  <Labels/>
-  <Config Name="/signer-cfg.yml" Target="/signer-cfg.yml" Default="" Mode="rw" Description="Container Path: /signer-cfg.yml" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ios/config/signer-cfg.yml</Config>
-  <Config Name="Container Port" Target="8080" Default="" Mode="tcp" Description="Container Port: 8080" Type="Port" Display="always" Required="false" Mask="false">3344</Config>
-  <Config Name="/data" Target="/data" Default="" Mode="rw" Description="Container Path: /data" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ios/</Config>
-  <Config Name="/data/profiles/" Target="/data/profiles/" Default="" Mode="rw" Description="Container Path: /data/profiles/" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/ios/profiles/</Config>
-  <Config Name="-log-level" Target="-log-level" Default="" Mode="" Description="Container Variable: -log-level" Type="Variable" Display="always" Required="false" Mask="false">2</Config>
+  <Requires>Create signer-cfg.yml and enable at least one builder before starting the container. See the ReadMe for details.</Requires>
+  <Config Name="WebUI Port" Target="8080" Default="3344" Mode="tcp" Description="Host port mapped to SignTools port 8080 (not needed if using a custom proxy Docker network)." Type="Port" Display="always" Required="false" Mask="false">3344</Config>
+  <Config Name="Config File (signer-cfg.yml)" Target="/signer-cfg.yml" Default="/mnt/user/appdata/signtools/signer-cfg.yml" Mode="rw" Description="Path to signer-cfg.yml on the host. Must be a file, not a directory." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/signtools/signer-cfg.yml</Config>
+  <Config Name="Data Directory" Target="/data" Default="/mnt/user/appdata/signtools/data" Mode="rw" Description="Persistent directory for signed apps, tweaks, and signing profiles (/data/profiles)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/signtools/data</Config>
+  <Config Name="Timezone" Target="TZ" Default="America/Los_Angeles" Mode="" Description="Container timezone (e.g. America/Los_Angeles)." Type="Variable" Display="always" Required="false" Mask="false">America/Los_Angeles</Config>
 </Container>
